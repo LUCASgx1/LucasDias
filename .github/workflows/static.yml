@@ -37,7 +37,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # Upload entire repository
-          path: '/Dias.dev-V8.5-Parte4-Cyberpunk'
+          path: 'Dias.dev-V8.-Parte4-Cyberpunk/Dias.dev-V8.5-Parte4-Cyberpunk'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
