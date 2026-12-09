@@ -1,0 +1,519 @@
+
+/* ============================================================
+   DIAS.DEV V8.2 — NAVEGAÇÃO ESTÁVEL + LEITURA CONFORTÁVEL
+   ============================================================ */
+
+/* O cabeçalho usa sempre o mesmo eixo central, independentemente
+   da quantidade de controles presentes em cada página. */
+.header-fixo {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px clamp(18px, 4vw, 56px);
+}
+
+.header-fixo .logo {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.header-fixo .nav-menu {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(500px, 49vw, 650px);
+  max-width: calc(100% - 330px);
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+.header-fixo .links-menu {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.header-fixo .links-menu li {
+  min-width: 0;
+}
+
+.header-fixo .links-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  width: 100%;
+  padding: 8px 7px;
+  border-radius: 0;
+  font-size: clamp(.72rem, .82vw, .82rem);
+  line-height: 1.2;
+  letter-spacing: .025em;
+  text-align: center;
+  white-space: nowrap;
+  transform: none !important;
+  box-shadow: none;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+.header-fixo .links-menu a.ativo {
+  box-shadow: 3px 3px 0 var(--p4-pink, #ef6f9b);
+  transform: none !important;
+}
+
+/* Não deixar o estado ativo deslocar a navegação nem alterar a largura. */
+.header-fixo .links-menu a:hover {
+  transform: none !important;
+}
+
+/* Tablet: navegação passa para uma segunda linha, sempre centralizada. */
+@media (max-width: 1100px) {
+  .header-fixo,
+  body[data-visual="jojo-part4"] .header-fixo,
+  body[data-pagina="edgerunners"] .header-fixo {
+    position: fixed;
+    min-height: 124px;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 10px 20px 9px;
+  }
+
+  .header-fixo .nav-menu {
+    position: static;
+    order: 3;
+    left: auto;
+    top: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    transform: none;
+  }
+
+  .header-fixo .links-menu {
+    width: min(100%, 720px);
+    margin-inline: auto;
+    gap: 5px;
+  }
+
+  .header-fixo .links-menu a {
+    min-height: 38px;
+    padding: 7px 5px;
+    font-size: clamp(.69rem, 1.1vw, .78rem);
+  }
+
+  html body {
+    padding-top: 124px;
+  }
+
+  body[data-pagina="contato"] {
+    padding-top: 124px;
+  }
+}
+
+/* Celular: links continuam em quatro colunas, sem saltos laterais. */
+@media (max-width: 650px) {
+  .header-fixo,
+  body[data-visual="jojo-part4"] .header-fixo,
+  body[data-pagina="edgerunners"] .header-fixo {
+    min-height: 128px;
+    padding: 10px 12px 8px;
+    gap: 7px 10px;
+  }
+
+  .header-fixo .links-menu {
+    width: 100%;
+    gap: 3px;
+  }
+
+  .header-fixo .links-menu a {
+    min-height: 40px;
+    padding: 6px 2px;
+    font-size: clamp(.62rem, 2.5vw, .72rem);
+    letter-spacing: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html body,
+  body[data-pagina="contato"] {
+    padding-top: 128px;
+  }
+}
+
+/* Leitura: aumentar corpo mínimo, contraste e entrelinha sem tirar o estilo. */
+body[data-visual="jojo-part4"] p,
+body[data-visual="jojo-part4"] li,
+body[data-visual="jojo-part4"] .texto-secao,
+body[data-visual="jojo-part4"] .sobre-apresentacao p,
+body[data-visual="jojo-part4"] .bloco-introducao p,
+body[data-visual="jojo-part4"] .bloco-arte p,
+body[data-visual="jojo-part4"] .jojo-contato-intro {
+  font-size: max(1rem, 16px);
+  line-height: 1.72;
+  color: var(--texto-secundario, #554b65);
+}
+
+body[data-visual="jojo-part4"] .eyebrow,
+body[data-visual="jojo-part4"] .destaque-label,
+body[data-visual="jojo-part4"] .numero-secao,
+body[data-visual="jojo-part4"] .jojo-contato-kicker,
+body[data-visual="jojo-part4"] .jojo-contato-link-numero {
+  font-size: max(.72rem, 11.5px);
+  line-height: 1.45;
+  letter-spacing: .08em;
+}
+
+body[data-visual="jojo-part4"] .card-desenho p,
+body[data-visual="jojo-part4"] .desenho-info,
+body[data-visual="jojo-part4"] .legenda-desenho {
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+body[data-pagina="edgerunners"] .hero-descricao,
+body[data-pagina="edgerunners"] .bloco-introducao p,
+body[data-pagina="edgerunners"] .bloco-destaque p,
+body[data-pagina="edgerunners"] .bloco-arte p,
+body[data-pagina="edgerunners"] .texto-secao,
+body[data-pagina="edgerunners"] .card-info p {
+  color: #c4cfdb;
+  font-size: max(1rem, 16px);
+  line-height: 1.75;
+}
+
+body[data-pagina="edgerunners"] .eyebrow,
+body[data-pagina="edgerunners"] .categoria-projeto,
+body[data-pagina="edgerunners"] .status-projeto,
+body[data-pagina="edgerunners"] .numero-projeto {
+  font-size: max(.72rem, 11.5px);
+  line-height: 1.45;
+  letter-spacing: .08em;
+}
+
+/* Textos decorativos ficam como textura, nunca competindo com o conteúdo. */
+body[data-visual="jojo-part4"] .part4-word-a,
+body[data-visual="jojo-part4"] .part4-word-b,
+body[data-visual="jojo-part4"] .part4-stamp {
+  opacity: .48;
+  filter: none;
+}
+
+body[data-visual="jojo-part4"] .part4-graphic p,
+body[data-visual="jojo-part4"] .part4-graphic strong {
+  text-shadow: 1px 1px 0 rgba(255,255,255,.35);
+}
+
+/* Foco visível para navegação por teclado. */
+.header-fixo .links-menu a:focus-visible {
+  outline: 3px solid var(--p4-purple, #59428b);
+  outline-offset: 3px;
+  position: relative;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-fixo .links-menu a {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   DIAS.DEV V8.3 — CONTRASTE, CAMADAS E LEITURA
+   Ajustes exclusivamente visuais. Nenhuma regra de comportamento
+   ou interação do site foi modificada.
+   ============================================================ */
+
+/* JoJo Part 4: reforça o tom de leitura nas superfícies claras. */
+body[data-visual="jojo-part4"] {
+  --texto-principal: #211b35;
+  --texto-secundario: #42384f;
+}
+
+body[data-visual="jojo-part4"] .sobre-apresentacao p,
+body[data-visual="jojo-part4"] .bloco-introducao p,
+body[data-visual="jojo-part4"] .bloco-destaque p,
+body[data-visual="jojo-part4"] .bloco-arte p,
+body[data-visual="jojo-part4"] .lista-conhecimentos li,
+body[data-visual="jojo-part4"] .texto-secao,
+body[data-visual="jojo-part4"] .nota-galeria {
+  color: #42384f;
+}
+
+body[data-visual="jojo-part4"] .eyebrow,
+body[data-visual="jojo-part4"] .destaque-label,
+body[data-visual="jojo-part4"] .foto-legenda,
+body[data-visual="jojo-part4"] .jojo-contato-kicker,
+body[data-visual="jojo-part4"] .jojo-contato-topline,
+body[data-visual="jojo-part4"] .jojo-contato-nota {
+  color: #49366e;
+  text-shadow: none;
+}
+
+body[data-visual="jojo-part4"] .sobre-apresentacao h1,
+body[data-visual="jojo-part4"] .pagina-sobre h2,
+body[data-visual="jojo-part4"] .lista-conhecimentos h3,
+body[data-visual="jojo-part4"] .desenho-info h3,
+body[data-visual="jojo-part4"] .jojo-contato-conteudo h1 {
+  color: #211b35;
+}
+
+/* A etiqueta do perfil fica atrás do conteúdo, sem atravessar os textos. */
+body[data-pagina="jojo"] .sobre-hero::before {
+  z-index: 0;
+  pointer-events: none;
+}
+
+body[data-pagina="jojo"] .sobre-hero > .foto-perfil-wrap,
+body[data-pagina="jojo"] .sobre-hero > .sobre-apresentacao {
+  position: relative;
+  z-index: 1;
+}
+
+/* Na composição editorial, as palavras e formas são fundo decorativo. */
+body[data-visual="jojo-part4"] .part4-graphic {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(86px, 9vw, 108px) clamp(22px, 8vw, 92px);
+}
+
+body[data-visual="jojo-part4"] .part4-graphic::before {
+  z-index: 0;
+  pointer-events: none;
+}
+
+body[data-visual="jojo-part4"] .part4-word,
+body[data-visual="jojo-part4"] .part4-orbit,
+body[data-visual="jojo-part4"] .part4-star {
+  z-index: 0;
+  pointer-events: none;
+  opacity: .22;
+}
+
+body[data-visual="jojo-part4"] .part4-graphic p,
+body[data-visual="jojo-part4"] .part4-graphic small {
+  position: relative;
+  z-index: 2;
+}
+
+body[data-visual="jojo-part4"] .part4-graphic p {
+  background: #fff8e9;
+  color: #211b35;
+  text-shadow: none;
+}
+
+body[data-visual="jojo-part4"] .part4-graphic small {
+  color: #211b35;
+  text-shadow: 0 1px 0 rgba(255, 248, 233, .75);
+}
+
+/* Contato: texto interno dos cartões acompanha o fundo ciano/amarelo. */
+body[data-visual="jojo-part4"] .jojo-contato-link,
+body[data-visual="jojo-part4"] .jojo-contato-link-texto strong,
+body[data-visual="jojo-part4"] .jojo-contato-link-texto small,
+body[data-visual="jojo-part4"] .jojo-contato-link-numero,
+body[data-visual="jojo-part4"] .jojo-contato-link-seta {
+  color: #211b35;
+}
+
+body[data-visual="jojo-part4"] .jojo-contato-link-texto small {
+  color: #302747;
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+body[data-visual="jojo-part4"] .jojo-contato-link-numero {
+  color: #49366e;
+}
+
+body[data-visual="jojo-part4"] .contact-sfx {
+  color: #873452;
+  text-shadow: 2px 2px 0 #fff8e9;
+}
+
+/* O bloco final é escuro: seus títulos e chamadas ficam claros. */
+body[data-visual="jojo-part4"] .jojo-contato-final .eyebrow {
+  color: #62d7c8;
+}
+
+body[data-visual="jojo-part4"] .jojo-contato-final h2 {
+  color: #fff8e9;
+  text-shadow: 2px 2px 0 rgba(98, 215, 200, .2);
+}
+
+body[data-visual="jojo-part4"] .jojo-contato-final .botao-principal {
+  color: #211b35;
+  background: #f4d45e;
+  border-color: #211b35;
+}
+
+/* Galeria: metadados e fechamento de capítulo com contraste firme. */
+body[data-visual="jojo-part4"] .desenho-info span,
+body[data-visual="jojo-part4"] .manga-fim-capitulo > span,
+body[data-visual="jojo-part4"] .manga-fim-capitulo > strong {
+  color: #42384f;
+}
+
+body[data-visual="jojo-part4"] .filtros-arte button,
+body[data-visual="jojo-part4"] .btn-aba {
+  color: #211b35;
+  background: #fff8e9;
+  border-color: #211b35;
+}
+
+body[data-visual="jojo-part4"] .filtros-arte button.ativo,
+body[data-visual="jojo-part4"] .btn-aba.ativo {
+  color: #211b35;
+  background: #f4d45e;
+}
+
+/* Cyberpunk: mantém o neon, com fundo suficiente para a leitura do botão. */
+body[data-pagina="edgerunners"] .botao-secundario {
+  color: #8df2ff;
+  background: rgba(0, 229, 255, .1);
+  border-color: #8df2ff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+}
+
+body[data-pagina="edgerunners"] .botao-secundario:focus-visible,
+body[data-pagina="edgerunners"] .botao-principal:focus-visible {
+  outline-color: #fcee09;
+  outline-offset: 4px;
+}
+
+/* Tema escuro salvo: texto claro somente sobre superfícies escuras. */
+html.tema-escuro body[data-visual="jojo-part4"] {
+  --texto-principal: #fff8e9;
+  --texto-secundario: #e7dff0;
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .sobre-hero,
+html.tema-escuro body[data-visual="jojo-part4"] .bloco-destaque,
+html.tema-escuro body[data-visual="jojo-part4"] .bloco-introducao,
+html.tema-escuro body[data-visual="jojo-part4"] .lista-conhecimentos article,
+html.tema-escuro body[data-visual="jojo-part4"] .bloco-arte,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-hero,
+html.tema-escuro body[data-visual="jojo-part4"] .card-desenho,
+html.tema-escuro body[data-visual="jojo-part4"] .nota-galeria,
+html.tema-escuro body[data-visual="jojo-part4"] .manga-fim-capitulo {
+  background: #302747;
+  color: #fff8e9;
+  border-inline-color: rgba(255, 248, 233, .78);
+  border-bottom-color: rgba(255, 248, 233, .78);
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .sobre-apresentacao h1,
+html.tema-escuro body[data-visual="jojo-part4"] .pagina-sobre h2,
+html.tema-escuro body[data-visual="jojo-part4"] .lista-conhecimentos h3,
+html.tema-escuro body[data-visual="jojo-part4"] .desenho-info h3,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-conteudo h1,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-final h2 {
+  color: #fff8e9;
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .sobre-apresentacao p,
+html.tema-escuro body[data-visual="jojo-part4"] .bloco-introducao p,
+html.tema-escuro body[data-visual="jojo-part4"] .bloco-destaque p,
+html.tema-escuro body[data-visual="jojo-part4"] .bloco-arte p,
+html.tema-escuro body[data-visual="jojo-part4"] .lista-conhecimentos li,
+html.tema-escuro body[data-visual="jojo-part4"] .texto-secao,
+html.tema-escuro body[data-visual="jojo-part4"] .nota-galeria,
+html.tema-escuro body[data-visual="jojo-part4"] .desenho-info span,
+html.tema-escuro body[data-visual="jojo-part4"] .manga-fim-capitulo > span,
+html.tema-escuro body[data-visual="jojo-part4"] .manga-fim-capitulo > strong,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-intro {
+  color: #e7dff0;
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .eyebrow,
+html.tema-escuro body[data-visual="jojo-part4"] .destaque-label,
+html.tema-escuro body[data-visual="jojo-part4"] .foto-legenda,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-kicker,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-topline,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-nota,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-final .eyebrow {
+  color: #70e0d0;
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .part4-graphic p {
+  background: #211b35;
+  color: #fff8e9;
+  border-color: #fff8e9;
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .part4-graphic small {
+  color: #fff8e9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-link,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-link-texto strong,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-link-texto small,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-link-numero,
+html.tema-escuro body[data-visual="jojo-part4"] .jojo-contato-link-seta {
+  color: #211b35;
+}
+
+/* Em telas estreitas, as formas decorativas ficam nas bordas do mural. */
+@media (max-width: 760px) {
+  body[data-visual="jojo-part4"] .part4-graphic {
+    min-height: 320px;
+    padding: 92px 16px 84px;
+  }
+
+  body[data-visual="jojo-part4"] .part4-word-a {
+    top: 12px;
+    left: 12px;
+    font-size: clamp(1.45rem, 7vw, 2.5rem);
+  }
+
+  body[data-visual="jojo-part4"] .part4-word-b {
+    right: 10px;
+    bottom: 10px;
+    font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+  }
+
+  body[data-visual="jojo-part4"] .part4-orbit {
+    width: 84px;
+    height: 84px;
+    top: 10px;
+    right: 8px;
+  }
+
+  body[data-visual="jojo-part4"] .part4-star {
+    left: 8px;
+    bottom: 8px;
+    font-size: 2rem;
+  }
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .links-menu a:hover,
+html.tema-escuro body[data-visual="jojo-part4"] .links-menu a.ativo {
+  color: #211b35;
+}
+
+html.tema-escuro body[data-visual="jojo-part4"] .contact-sfx {
+  color: #ff9abc;
+  text-shadow: 2px 2px 0 #211b35;
+}
+
+/* Galeria autoral e fotografia de contato */
+body[data-pagina="arte"] .capa-desenho img {object-fit:contain; background:#e9e3d4;}
+.arte-historia {margin-top:12px; color:inherit; font-size:1rem; line-height:1.55;}
+.arte-historia summary {cursor:pointer; font-weight:700; color:inherit;}
+.arte-historia p {margin-top:8px; color:inherit;}
+.arte-premio {background:#ffe36b;color:#241638!important;padding:8px;font-weight:700;border:2px solid #241638;}
+.foto-contato-autoral {position:relative;z-index:1;width:min(100%,300px);margin:24px auto;text-align:center;}
+.foto-contato-autoral img {display:block;width:100%;height:auto;border:3px solid #39245b;box-shadow:6px 6px 0 #a84d92;}
+.foto-contato-autoral figcaption {margin-top:10px;font-weight:700;color:inherit;}

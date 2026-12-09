@@ -1,0 +1,33 @@
+/* V8.1 — refinamento da galeria, contato e apresentação dos projetos */
+body[data-visual="jojo-part4"][data-pagina="arte"] .grade-galeria{gap:24px;align-items:start}
+body[data-visual="jojo-part4"][data-pagina="arte"] .card-desenho{transform:none!important;border-width:2px;box-shadow:5px 5px 0 var(--p4-purple)}
+body[data-visual="jojo-part4"][data-pagina="arte"] .card-desenho:hover{transform:translateY(-4px)!important;box-shadow:7px 7px 0 var(--p4-pink)}
+body[data-visual="jojo-part4"][data-pagina="arte"] .capa-desenho{background:#fffdf7;padding:10px}
+body[data-visual="jojo-part4"][data-pagina="arte"] .capa-desenho img{cursor:zoom-in}
+body[data-visual="jojo-part4"][data-pagina="arte"] .desenho-info{border-top:1px solid rgba(33,27,53,.16)}
+body[data-visual="jojo-part4"][data-pagina="arte"] .galeria-intro{max-width:760px}
+.jojo-contato-limpo .jojo-contato-hero{width:min(calc(100% - 48px),1120px);margin:50px auto 0}
+.jojo-contato-limpo .jojo-contato-conteudo{max-width:850px;margin:clamp(35px,7vw,82px) auto}
+.jojo-contato-limpo .jojo-contato-conteudo h1{max-width:780px}
+.jojo-contato-limpo .jojo-contato-links{max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.jojo-contato-limpo .jojo-contato-final{width:min(calc(100% - 48px),1120px);margin:0 auto}
+@media(max-width:700px){.jojo-contato-limpo .jojo-contato-hero,.jojo-contato-limpo .jojo-contato-final{width:min(calc(100% - 28px),1120px)}.jojo-contato-limpo .jojo-contato-links{grid-template-columns:1fr}}
+.project-gallery-trigger{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:9px 12px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);color:inherit;font:800 .72rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .18s,background .18s}
+.project-gallery-trigger:hover{transform:translateY(-2px);background:rgba(0,229,255,.16)}
+.project-gallery-trigger:focus-visible,.project-dialog button:focus-visible{outline:3px solid #00e5ff;outline-offset:3px}
+.project-dialog{width:min(calc(100% - 28px),1050px);max-width:1050px;max-height:min(90vh,900px);padding:0;border:3px solid #f4f4f0;background:#11131b;color:#f4f4f0;box-shadow:12px 12px 0 #e45841}
+.project-dialog::backdrop{background:rgba(4,7,14,.82);backdrop-filter:blur(5px)}
+.project-dialog-inner{position:relative;padding:clamp(20px,4vw,42px)}
+.project-dialog-close{position:absolute;top:12px;right:14px;width:42px;height:42px;border:2px solid currentColor;background:transparent;color:inherit;font-size:1.8rem;cursor:pointer}
+.project-dialog-heading{padding-right:48px}.project-dialog-heading .eyebrow{color:#00e5ff;font:800 .7rem monospace;letter-spacing:.16em}
+.project-dialog-heading h2{margin:8px 0 12px;color:#fff;font-size:clamp(1.5rem,4vw,2.5rem)}
+.project-dialog-description{max-width:760px;color:#c9d2dc;line-height:1.65}
+.project-dialog-viewer{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:26px}
+.project-dialog-nav{width:44px;height:54px;border:1px solid #00e5ff;background:#17232e;color:#00e5ff;font-size:2rem;cursor:pointer}.project-dialog-nav:disabled{opacity:.3;cursor:not-allowed}
+.project-dialog-stage{min-height:280px;display:grid;place-items:center;border:1px dashed rgba(0,229,255,.55);background:repeating-linear-gradient(135deg,rgba(0,229,255,.035) 0 12px,transparent 12px 24px),#171b25}
+.project-dialog-empty{display:grid;justify-items:center;gap:12px;max-width:520px;padding:34px;text-align:center;color:#c9d2dc}
+.project-dialog-symbol{display:grid;place-items:center;width:54px;height:54px;border:2px solid #e45841;color:#e45841;font-size:2rem}
+.project-dialog-empty strong{color:#fff;font-size:1.05rem}.project-dialog-empty span:last-child{line-height:1.6;font-size:.9rem}
+.project-dialog-image{max-width:100%;max-height:65vh;object-fit:contain;cursor:zoom-in}
+.project-dialog-footer{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:#9eabb8;font:.68rem monospace;letter-spacing:.08em}
+@media(max-width:560px){.project-dialog-viewer{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px}.project-dialog-nav{width:34px;height:44px}.project-dialog-stage{min-height:230px}.project-dialog-empty{padding:20px 12px}.project-dialog-footer{flex-direction:column}}

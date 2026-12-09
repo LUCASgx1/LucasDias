@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Políticas — Floricultura Heinz</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <button class="nav-menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="nav-logo"><a href="index.html">🌸 Floricultura Heinz</a></div>
+    <div class="nav-icons">
+      <button class="cart-btn" onclick="openCart()">🛒 <span id="cart-count">0</span></button>
+    </div>
+  </nav>
+
+  <!-- MENU LATERAL -->
+  <div class="side-menu" id="sideMenu">
+    <button class="close-btn" onclick="toggleMenu()">✕</button>
+    <div class="side-menu-logo">🌸 Heinz</div>
+    <ul class="side-nav">
+      <li><a href="index.html" onclick="toggleMenu()">🏠 Início</a></li>
+      <li class="has-sub">
+        <span class="sub-toggle" onclick="toggleSub(this)">ℹ️ Sobre Nós <span class="arrow">▸</span></span>
+        <ul class="sub-nav">
+          <li><a href="faq.html" onclick="toggleMenu()">❓ FAQ</a></li>
+          <li><a href="politicas.html" onclick="toggleMenu()">📄 Termos</a></li>
+          <li><a href="politicas.html" onclick="toggleMenu()">🛡️ Políticas</a></li>
+        </ul>
+      </li>
+      <li><a href="#" onclick="openChat(); toggleMenu()">🎧 Atendimento <span class="online-badge">ONLINE</span></a></li>
+    </ul>
+  </div>
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <!-- CONTEÚDO -->
+  <section class="policy-section">
+    <h1 class="section-title" style="text-align:left; margin-bottom:32px;">📄 Políticas e Termos</h1>
+
+    <!-- ABAS -->
+    <div class="filter-bar" style="padding:0; margin-bottom:32px; justify-content:flex-start;">
+      <button class="filter-btn active" id="tab-compra" onclick="showTab('compra')">🛒 Política de Compra</button>
+      <button class="filter-btn" id="tab-privacidade" onclick="showTab('privacidade')">🔒 Privacidade</button>
+      <button class="filter-btn" id="tab-termos" onclick="showTab('termos')">📋 Termos de Uso</button>
+    </div>
+
+    <!-- COMPRA -->
+    <div id="section-compra" class="policy-tab">
+      <h2>🛒 Política de Compra</h2>
+      <p>Todos os pedidos realizados na Floricultura Heinz estão sujeitos à disponibilidade de estoque e confirmação de pagamento. Reservamo-nos o direito de recusar pedidos que violem nossas políticas.</p>
+
+      <h2>✅ Confirmação de Pedido</h2>
+      <p>Após a finalização da compra, você receberá uma confirmação por e-mail e/ou WhatsApp com os detalhes do pedido, prazo estimado de entrega e código de rastreamento.</p>
+
+      <h2>🔄 Trocas e Devoluções</h2>
+      <p>Por se tratar de produtos perecíveis, aceitamos solicitações de troca ou reembolso em até 24 horas após o recebimento, desde que o produto apresente defeito, dano no transporte ou divergência com o pedido. Para solicitar, entre em contato via chat ou WhatsApp com foto do produto.</p>
+
+      <h2>💳 Formas de Pagamento</h2>
+      <p>Aceitamos PIX (com 5% de desconto), cartão de crédito em até 6x sem juros, cartão de débito e boleto bancário. O pedido é processado após a confirmação do pagamento.</p>
+    </div>
+
+    <!-- PRIVACIDADE -->
+    <div id="section-privacidade" class="policy-tab" style="display:none">
+      <h2>🔒 Política de Privacidade</h2>
+      <p>A Floricultura Heinz respeita sua privacidade. Coletamos apenas os dados necessários para processar seus pedidos e melhorar sua experiência: nome, endereço de entrega, e-mail e telefone.</p>
+
+      <h2>📊 Uso dos Dados</h2>
+      <p>Seus dados são usados exclusivamente para: processamento e entrega de pedidos, envio de confirmações e atualizações de pedido, e comunicações sobre promoções (apenas com seu consentimento).</p>
+
+      <h2>🚫 Compartilhamento</h2>
+      <p>Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros, exceto parceiros de entrega estritamente necessários para cumprir seu pedido.</p>
+
+      <h2>🍪 Cookies</h2>
+      <p>Utilizamos cookies para salvar seu carrinho de compras e preferências de navegação. Você pode desativar os cookies nas configurações do seu navegador, mas isso pode afetar algumas funcionalidades.</p>
+
+      <h2>📬 Contato</h2>
+      <p>Para exercer seus direitos de acesso, correção ou exclusão de dados, entre em contato conosco pelo chat ou pelo e-mail: privacidade@floriculturaHeinz.com.br</p>
+    </div>
+
+    <!-- TERMOS -->
+    <div id="section-termos" class="policy-tab" style="display:none">
+      <h2>📋 Termos de Uso</h2>
+      <p>Ao utilizar o site da Floricultura Heinz, você concorda com os seguintes termos. O uso continuado do site implica aceitação integral destes termos.</p>
+
+      <h2>🌐 Propriedade Intelectual</h2>
+      <p>Todo o conteúdo do site — incluindo logotipos, textos, imagens e design — é propriedade da Floricultura Heinz e protegido por direitos autorais. É proibida a reprodução sem autorização prévia.</p>
+
+      <h2>⚠️ Limitação de Responsabilidade</h2>
+      <p>A Floricultura Heinz não se responsabiliza por atrasos causados por fatores externos como condições climáticas severas, greves ou outros eventos de força maior. Em caso de impossibilidade de entrega, oferecemos reagendamento ou reembolso integral.</p>
+
+      <h2>🔧 Alterações nos Termos</h2>
+      <p>Reservamo-nos o direito de atualizar estes termos a qualquer momento. Notificaremos os usuários cadastrados sobre mudanças significativas por e-mail.</p>
+
+      <p style="font-size:.85rem; color:var(--text-muted); margin-top:32px;">Última atualização: Janeiro de 2026</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <p>Copyright © 2026 Floricultura Heinz. Todos os direitos reservados.</p>
+      <span class="secure-badge">🛡️ 100% Seguro</span>
+    </div>
+  </footer>
+
+  <div class="chat-fab" onclick="openChat()">💬</div>
+
+  <div class="modal-bg" id="chatBg" onclick="closeChat()"></div>
+  <div class="chat-modal" id="chatModal">
+    <div class="chat-header"><span>💬 Conversação</span><button onclick="closeChat()">✕</button></div>
+    <div class="chat-agent"><span class="agent-avatar">🌸</span><div><strong>Heinz Floricultura</strong><span class="online-dot"> ● Online</span></div></div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg agent-msg">Olá! Posso ajudar? 🌸</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Escreva sua mensagem..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="chat-powered">Funcionamos com 💬 <strong>crisp</strong></div>
+  </div>
+
+  <div class="modal-bg" id="cartBg" onclick="closeCart()"></div>
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-header"><h3>🛒 Carrinho</h3><button onclick="closeCart()">✕</button></div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer-bar">
+      <p class="cart-total-line">Total: <strong id="cartTotal">R$ 0,00</strong></p>
+      <button class="btn-primary full-width" onclick="checkout()">💳 Finalizar Compra</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function showTab(tab) {
+      ['compra','privacidade','termos'].forEach(t => {
+        document.getElementById('section-' + t).style.display = 'none';
+        document.getElementById('tab-' + t).classList.remove('active');
+      });
+      document.getElementById('section-' + tab).style.display = 'block';
+      document.getElementById('tab-' + tab).classList.add('active');
+    }
+
+    // Detectar hash na URL para abrir aba correta
+    const hash = window.location.hash.replace('#', '');
+    if (['privacidade','termos','compra'].includes(hash)) showTab(hash);
+  </script>
+</body>
+</html>

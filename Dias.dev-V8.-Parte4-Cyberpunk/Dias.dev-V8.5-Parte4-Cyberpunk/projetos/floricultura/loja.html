@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nossa Loja — Floricultura Heinz</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <button class="nav-menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="nav-logo"><a href="index.html">🌸 Floricultura Heinz</a></div>
+    <div class="nav-icons">
+      <button class="cart-btn" onclick="openCart()">🛒 <span id="cart-count">0</span></button>
+    </div>
+  </nav>
+
+  <!-- MENU LATERAL -->
+  <div class="side-menu" id="sideMenu">
+    <button class="close-btn" onclick="toggleMenu()">✕</button>
+    <div class="side-menu-logo">🌸 Heinz</div>
+    <ul class="side-nav">
+      <li><a href="index.html" onclick="toggleMenu()">🏠 Início</a></li>
+      <li class="has-sub">
+        <span class="sub-toggle" onclick="toggleSub(this)">ℹ️ Sobre Nós <span class="arrow">▸</span></span>
+        <ul class="sub-nav">
+          <li><a href="faq.html" onclick="toggleMenu()">❓ FAQ</a></li>
+          <li><a href="politicas.html" onclick="toggleMenu()">📄 Termos</a></li>
+          <li><a href="politicas.html" onclick="toggleMenu()">🛡️ Políticas</a></li>
+        </ul>
+      </li>
+      <li><a href="#" onclick="openChat(); toggleMenu()">🎧 Atendimento <span class="online-badge">ONLINE</span></a></li>
+    </ul>
+  </div>
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1 class="section-title">🌸 Nossa Loja</h1>
+    <p style="color:var(--text-muted)">Escolha o arranjo perfeito para cada momento.</p>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-cat="all"      onclick="filterProducts('all', this)">🌺 Todos</button>
+    <button class="filter-btn"       data-cat="buques"    onclick="filterProducts('buques', this)">💐 Buquês</button>
+    <button class="filter-btn"       data-cat="arranjos"  onclick="filterProducts('arranjos', this)">🌿 Arranjos</button>
+    <button class="filter-btn"       data-cat="vasos"     onclick="filterProducts('vasos', this)">🪴 Vasos</button>
+    <button class="filter-btn"       data-cat="cestas"    onclick="filterProducts('cestas', this)">🧺 Cestas</button>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="products-grid" id="productsGrid"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <p>Copyright © 2026 Floricultura Heinz. Todos os direitos reservados.</p>
+      <span class="secure-badge">🛡️ 100% Seguro</span>
+    </div>
+  </footer>
+
+  <!-- CHAT FAB -->
+  <div class="chat-fab" id="chatFab" onclick="openChat()">💬</div>
+
+  <!-- MODAIS -->
+  <div class="modal-bg" id="chatBg" onclick="closeChat()"></div>
+  <div class="chat-modal" id="chatModal">
+    <div class="chat-header"><span>💬 Conversação</span><button onclick="closeChat()">✕</button></div>
+    <div class="chat-agent"><span class="agent-avatar">🌸</span><div><strong>Heinz Floricultura</strong><span class="online-dot"> ● Online</span></div></div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg agent-msg">Olá! Precisa de ajuda para escolher um arranjo? 🌸</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Escreva sua mensagem..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="chat-powered">Funcionamos com 💬 <strong>crisp</strong></div>
+  </div>
+
+  <div class="modal-bg" id="cartBg" onclick="closeCart()"></div>
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-header"><h3>🛒 Carrinho</h3><button onclick="closeCart()">✕</button></div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p><strong>Seu carrinho está vazio.</strong></p>
+        <small>Assim que você escolher um produto, ele aparecerá aqui!</small>
+      </div>
+    </div>
+    <div class="cart-footer-bar">
+      <p class="cart-total-line">Total: <strong id="cartTotal">R$ 0,00</strong></p>
+      <button class="btn-primary full-width" onclick="checkout()">💳 Finalizar Compra</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function renderProducts(cat = 'all') {
+      const grid = document.getElementById('productsGrid');
+      const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div class="product-img">${p.icon}</div>
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="price">R$ ${p.price.toFixed(2).replace('.', ',')}</p>
+            <button class="add-cart-btn" onclick="addToCart(${p.id})">🛒 Adicionar</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    // Checar query param de categoria
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCat = urlParams.get('cat') || 'all';
+    const matchBtn = document.querySelector(`[data-cat="${initialCat}"]`);
+    if (matchBtn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      matchBtn.classList.add('active');
+    }
+    renderProducts(initialCat);
+  </script>
+</body>
+</html>

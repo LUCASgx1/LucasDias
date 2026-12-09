@@ -1,0 +1,11 @@
+customtkinter
+random
+PIL
+Image
+os
+datetime
+re
+sys
+subprocess
+json
+unicodedata

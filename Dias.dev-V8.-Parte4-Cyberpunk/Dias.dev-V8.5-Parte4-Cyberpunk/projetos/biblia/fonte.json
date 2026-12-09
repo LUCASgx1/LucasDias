@@ -1,0 +1,34 @@
+{
+    "Arial (fonte padrão)": [
+        "Arial",
+        23
+    ],
+    "Georgia": [
+        "Georgia",
+        23
+    ],
+    "Palatino": [
+        "Palatino Linotype",
+        23
+    ],
+    "Constantia": [
+        "Constantia",
+        23
+    ],
+    "Cambria": [
+        "Cambria",
+        20
+    ],
+    "Segoe UI": [
+        "Segoe UI",
+        20
+    ],
+    "Trebuchet MS": [
+        "Trebuchet MS",
+        20
+    ],
+    "Segoe Print": [
+        "Segoe Print",
+        20
+    ]
+}

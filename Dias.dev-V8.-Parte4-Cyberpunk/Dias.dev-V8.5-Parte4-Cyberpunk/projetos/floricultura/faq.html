@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — Floricultura Heinz</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <button class="nav-menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="nav-logo"><a href="index.html">🌸 Floricultura Heinz</a></div>
+    <div class="nav-icons">
+      <button class="cart-btn" onclick="openCart()">🛒 <span id="cart-count">0</span></button>
+    </div>
+  </nav>
+
+  <!-- MENU LATERAL -->
+  <div class="side-menu" id="sideMenu">
+    <button class="close-btn" onclick="toggleMenu()">✕</button>
+    <div class="side-menu-logo">🌸 Heinz</div>
+    <ul class="side-nav">
+      <li><a href="index.html" onclick="toggleMenu()">🏠 Início</a></li>
+      <li class="has-sub">
+        <span class="sub-toggle" onclick="toggleSub(this)">ℹ️ Sobre Nós <span class="arrow">▸</span></span>
+        <ul class="sub-nav">
+          <li><a href="faq.html" onclick="toggleMenu()">❓ FAQ</a></li>
+          <li><a href="politicas.html" onclick="toggleMenu()">📄 Termos</a></li>
+          <li><a href="politicas.html" onclick="toggleMenu()">🛡️ Políticas</a></li>
+        </ul>
+      </li>
+      <li><a href="#" onclick="openChat(); toggleMenu()">🎧 Atendimento <span class="online-badge">ONLINE</span></a></li>
+    </ul>
+  </div>
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <!-- CONTEÚDO FAQ -->
+  <section class="faq-section">
+    <h1 class="section-title" style="text-align:left; margin-bottom:8px;">❓ Perguntas Frequentes</h1>
+    <p style="color:var(--text-muted); margin-bottom:32px;">Tire suas dúvidas sobre pedidos, entregas e mais.</p>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        🚚 Qual o prazo de entrega?
+        <span class="faq-arrow">▸</span>
+      </div>
+      <div class="faq-answer">
+        Realizamos entregas em até 24 horas para pedidos feitos antes das 14h. Para pedidos feitos após esse horário, a entrega ocorre no próximo dia útil. Área de cobertura disponível no momento do checkout.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        💳 Quais formas de pagamento são aceitas?
+        <span class="faq-arrow">▸</span>
+      </div>
+      <div class="faq-answer">
+        Aceitamos PIX (com 5% de desconto), cartão de crédito em até 6x sem juros, cartão de débito e boleto bancário com compensação em até 2 dias úteis.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        🌸 As flores são frescas?
+        <span class="faq-arrow">▸</span>
+      </div>
+      <div class="faq-answer">
+        Sim! Todos os nossos produtos são colhidos frescos diariamente de parceiros locais. Garantimos a qualidade e frescor das flores. Caso chegue com algum problema, trocamos sem custo adicional em até 24h.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        📦 Posso rastrear meu pedido?
+        <span class="faq-arrow">▸</span>
+      </div>
+      <div class="faq-answer">
+        Sim! Após a confirmação do pagamento, você receberá um código de rastreamento via WhatsApp ou e-mail para acompanhar a entrega em tempo real.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        🔄 Posso cancelar ou alterar meu pedido?
+        <span class="faq-arrow">▸</span>
+      </div>
+      <div class="faq-answer">
+        Cancelamentos e alterações são aceitos até 2 horas após a confirmação do pedido. Após esse prazo, o pedido já estará em produção. Entre em contato pelo nosso chat para solicitar.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        🎁 Fazem personalização de arranjos?
+        <span class="faq-arrow">▸</span>
+      </div>
+      <div class="faq-answer">
+        Sim! Entre em contato via chat ou WhatsApp para pedir um arranjo personalizado. Temos floristas especializados prontos para criar o arranjo dos seus sonhos para qualquer ocasião.
+      </div>
+    </div>
+
+    <div style="margin-top:32px; text-align:center;">
+      <p style="color:var(--text-muted); margin-bottom:16px;">Ainda tem dúvidas?</p>
+      <button class="btn-primary" onclick="openChat()">💬 Falar com Atendimento</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <p>Copyright © 2026 Floricultura Heinz. Todos os direitos reservados.</p>
+      <span class="secure-badge">🛡️ 100% Seguro</span>
+    </div>
+  </footer>
+
+  <!-- CHAT FAB -->
+  <div class="chat-fab" onclick="openChat()">💬</div>
+
+  <!-- MODAIS -->
+  <div class="modal-bg" id="chatBg" onclick="closeChat()"></div>
+  <div class="chat-modal" id="chatModal">
+    <div class="chat-header"><span>💬 Conversação</span><button onclick="closeChat()">✕</button></div>
+    <div class="chat-agent"><span class="agent-avatar">🌸</span><div><strong>Heinz Floricultura</strong><span class="online-dot"> ● Online</span></div></div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg agent-msg">Olá! Posso ajudar com alguma dúvida? 🌸</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Escreva sua mensagem..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="chat-powered">Funcionamos com 💬 <strong>crisp</strong></div>
+  </div>
+
+  <div class="modal-bg" id="cartBg" onclick="closeCart()"></div>
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-header"><h3>🛒 Carrinho</h3><button onclick="closeCart()">✕</button></div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer-bar">
+      <p class="cart-total-line">Total: <strong id="cartTotal">R$ 0,00</strong></p>
+      <button class="btn-primary full-width" onclick="checkout()">💳 Finalizar Compra</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-arrow').textContent = '▸';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        el.querySelector('.faq-arrow').textContent = '▾';
+      }
+    }
+  </script>
+</body>
+</html>

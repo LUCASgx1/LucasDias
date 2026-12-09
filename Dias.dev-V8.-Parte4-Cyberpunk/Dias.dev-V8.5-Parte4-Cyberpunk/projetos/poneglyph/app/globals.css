@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #111827;
+    color: #f3f4f6;
+  }
+}
+
+/* Personalizando a barra de rolagem */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #1f2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #8b5cf6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #eab308;
+}
+
+/* Estilo para texto com spoiler (borrado) */
+.spoiler {
+  filter: blur(8px);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+  background-color: #1a1a2e;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.spoiler:hover {
+  filter: blur(0);
+}
